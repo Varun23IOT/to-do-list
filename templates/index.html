@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>To-Do List</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+<h1>🎯To-Do List</h1>
+
+<form action="/add" method="POST">
+
+<input
+type="text"
+name="title"
+placeholder="Enter Task"
+required>
+
+<select name="priority">
+
+<option>High</option>
+<option selected>Medium</option>
+<option>Low</option>
+
+</select>
+
+<input type="date" name="due_date">
+
+<button>Add Task</button>
+
+</form>
+
+<table>
+
+<tr>
+
+<th>Task</th>
+<th>Priority</th>
+<th>Due</th>
+<th>Status</th>
+<th>Actions</th>
+
+</tr>
+
+{% for task in tasks %}
+
+<tr>
+
+<td>
+{% if task.completed %}
+<s>{{ task.title }}</s>
+{% else %}
+{{ task.title }}
+{% endif %}
+</td>
+
+<td>{{ task.priority }}</td>
+
+<td>{{ task.due_date }}</td>
+
+<td>
+
+{% if task.completed %}
+Completed
+{% else %}
+Pending
+{% endif %}
+
+</td>
+
+<td>
+
+<a href="/complete/{{task.id}}">✓</a>
+
+<a href="/edit/{{task.id}}">Edit</a>
+
+<a href="/delete/{{task.id}}">Delete</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>
